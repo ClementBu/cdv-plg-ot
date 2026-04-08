@@ -120,7 +120,7 @@ import AppTrackingTransparency
                  been shown, this will just resolve immediately with the user's previously-selected status.
                 */
             OTPublishersHeadlessSDK.shared.showConsentUI(for: permissionType, from: vc){ [weak self] in
-                pluginResult = CDVPluginResult(status: CDVCommandStatus_OK, messageAs: self?.getATTStatusAsString())
+                pluginResult = CDVPluginResult(status: CDVCommandStatus_OK, messageAs: (self?.getATTStatusAsString())!)
                 self?.returnToCordova(pluginResult: pluginResult, command: command)
             }
         }else{
@@ -284,7 +284,7 @@ import AppTrackingTransparency
     
     private func returnToCordova(pluginResult: CDVPluginResult?, command:CDVInvokedUrlCommand){
         if pluginResult != nil{
-            self.commandDelegate!.send(pluginResult, callbackId: command.callbackId)
+            self.commandDelegate!.send(pluginResult!, callbackId: command.callbackId)
         }
     }
     
